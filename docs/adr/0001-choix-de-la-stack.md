@@ -7,7 +7,7 @@
 
 ## Contexte
 Observatoire national en temps réel Économie, Énergie & Écosystèmes (France Hexagone + Outre-mer). Le projet démarre comme POC réalisé par un PO avec un assistant de code ; seules
-les stacks de l'atelier sont autorisées. L'interface respecte le DSFR.
+les stacks de l'atelier sont autorisées. L'apparence est libre : le DSFR a été retiré à la demande #9 (les règles d'accessibilité RGAA restent entières).
 
 ## Options considérées
 ### Option A — Vue 3 + NestJS + PostgreSQL
