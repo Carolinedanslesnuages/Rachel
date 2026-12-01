@@ -1,13 +1,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import VueDsfr from '@gouvminint/vue-dsfr'
 import TableauDeBordView from '../TableauDeBordView.vue'
 import { violationsAccessibilite } from '@/__tests__/accessibilite'
 import { TABLEAU_ESSAI, reponseJson } from '@/__tests__/donnees'
 
 const monter = async () => {
-  const wrapper = mount(TableauDeBordView, { global: { plugins: [VueDsfr] }, attachTo: document.body })
+  const wrapper = mount(TableauDeBordView, { attachTo: document.body })
   await flushPromises()
   return wrapper
 }
@@ -31,15 +30,19 @@ describe('Tableau de bord', () => {
     wrapper.unmount()
   })
 
-  it('graphique DSFR avec ses données, un résumé en texte et le tableau des données en alternative', async () => {
+  it('graphique en courbes avec légende, résumé en texte et tableau des données en alternative', async () => {
     vi.stubGlobal('fetch', vi.fn<typeof fetch>(async () => reponseJson(TABLEAU_ESSAI)))
     const wrapper = await monter()
-    const graphique = wrapper.find('line-chart')
-    expect(JSON.parse(graphique.attributes('y')!)).toEqual([[1100, 1250], [null, 90]])
-    expect(JSON.parse(graphique.attributes('name')!)).toEqual(['Demandes reçues', 'Demandes traitées'])
+    expect(wrapper.findAll('.courbes__legende li').map((entree) => entree.text())).toEqual(['Demandes reçues', 'Demandes traitées'])
+    expect(wrapper.find('.courbes__dessin').attributes('aria-hidden')).toBe('true')
     expect(wrapper.find('figcaption').text()).toContain('Demandes reçues : de 1')
-    await wrapper.find('button[aria-expanded]').trigger('click')
-    const lignes = wrapper.findAll('tbody tr').map((ligne) => ligne.findAll('td').map((cellule) => cellule.text().replace(/\s/g, ' ')))
+    expect(wrapper.find('table caption').text()).toContain('données')
+    expect(wrapper.findAll('thead th').map((entete) => entete.text())).toEqual([
+      'Période',
+      'Demandes reçues (demandes)',
+      'Demandes traitées (demandes)',
+    ])
+    const lignes = wrapper.findAll('tbody tr').map((ligne) => ligne.findAll('th, td').map((cellule) => cellule.text().replace(/\s/g, ' ')))
     expect(lignes).toEqual([
       ['septembre 2026', '1 100', '—'],
       ['octobre 2026', '1 250', '90'],
@@ -48,10 +51,12 @@ describe('Tableau de bord', () => {
     wrapper.unmount()
   })
 
-  it('explique simplement quand le serveur ne répond pas', async () => {
+  it('explique simplement quand le serveur ne répond pas, de façon annoncée', async () => {
     vi.stubGlobal('fetch', vi.fn<typeof fetch>(async () => reponseJson({}, 500)))
     const wrapper = await monter()
     expect(wrapper.text()).toContain('n’ont pas pu être chargés')
+    expect(wrapper.find('[role="alert"]').text()).toContain('Indicateurs indisponibles')
+    expect(await violationsAccessibilite(document.body)).toEqual([])
     wrapper.unmount()
   })
 
