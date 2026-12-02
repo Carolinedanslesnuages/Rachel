@@ -23,17 +23,17 @@ Objectif : Observatoire national en temps réel Économie, Énergie & Écosystè
   liste des prêts, l'utilisateur courant, un panier). Le store appelle les services ; les écrans
   lisent le store. Une donnée propre à un seul écran reste un `ref` local, sans store. Chaque
   store a ses tests (`src/stores/__tests__/`).
-- Interface : composants DSFR (`Dsfr*` de `@gouvminint/vue-dsfr`), pas de HTML maison
-  quand un composant existe. Un seul `h1` par page.
+- Interface : **sans DSFR** (décision de la demande #9). L'apparence se règle dans
+  `front/src/assets/style.css`, en HTML sémantique. Un seul `h1` par page.
 - Tout critère d'acceptation se traduit par au moins un test (Vitest côté API et côté front).
 
 ## Le tableau de bord
 - **Les indicateurs sont calculés côté serveur** (`api/src/indicateurs/indicateurs.ts`, fonctions
   pures testées) à partir des mesures en base (`Mesure` : indicateur, période, valeur). Ajouter un
   indicateur = l'ajouter à `INDICATEURS`, et ses mesures en base. Le front affiche, il ne calcule pas.
-- **Graphiques** : composants officiels du DSFR (`@gouvfr/dsfr-chart`, web components
-  `<line-chart>`, `<bar-chart>`, `<pie-chart>`… importés dans `src/main.ts`). Ils sont dessinés dans
-  un canvas : **chaque graphique a toujours son alternative** (RGAA 1.6) — un résumé en texte et le
+- **Graphiques** : courbes dessinées en SVG (`src/components/CourbesSvg.vue`), sans bibliothèque.
+  Couleur, motif du trait et forme des points les distinguent, et une légende les nomme.
+  **Chaque graphique a toujours son alternative** (RGAA 1.6) — un résumé en texte et le
   tableau de ses données (`src/components/GraphiqueAccessible.vue` : réutiliser ce composant).
 - Une évolution s'écrit en toutes lettres (« +12 % par rapport au mois précédent »), jamais par
   la couleur ou une flèche seule (`src/lib/format.ts`).
@@ -45,13 +45,14 @@ Objectif : Observatoire national en temps réel Économie, Énergie & Écosystè
 Le service doit être utilisable par tous (RGAA 4, obligatoire dans l'administration). À chaque
 écran ou composant, sans exception :
 
-- **Composants DSFR** d'abord (`Dsfr*`) : ils sont déjà accessibles ; ne pas recoder un bouton,
-  un champ ou une alerte en HTML maison. Ne jamais changer leurs couleurs (contrastes du DSFR).
+- **Sans DSFR, tout est à tenir à la main** : éléments HTML natifs (`<button>`, `<a>`, `<label>`,
+  `<table>`), contrastes d'au moins 4,5:1 pour le texte et 3:1 pour les composants, focus visible
+  (défini dans `style.css`).
 - **Page** : `lang="fr"`, un titre de page (`<title>`) qui dit où l'on est, un seul `h1`, des
   titres `h2`, `h3`… sans saut de niveau ; liens d'évitement conservés.
 - **Images** : alternative qui dit l'information (`alt="…"`), ou `alt=""` si décorative.
 - **Formulaires** : chaque champ a une étiquette visible liée ; champs obligatoires signalés ;
-  erreurs écrites en clair et reliées au champ (`DsfrInputGroup` avec `error-message`).
+  erreurs écrites en clair et reliées au champ (`aria-describedby`).
 - **Clavier** : tout ce qui se fait à la souris se fait au clavier, dans un ordre logique, avec
   un focus visible ; jamais de `tabindex` positif ; un élément cliquable est un `<button>` ou un lien.
 - **Liens et boutons** : intitulé compréhensible hors contexte (jamais « cliquez ici ») ; un lien
