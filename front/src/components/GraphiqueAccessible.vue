@@ -8,7 +8,7 @@ import CourbesSvg from '@/components/CourbesSvg.vue'
  * Graphique en courbes et son alternative accessible : un résumé en texte et le tableau
  * des données (RGAA 1.6 : alternative à une image complexe).
  */
-const props = defineProps<{ serie: Serie; identifiant: string }>()
+const props = withDefaults(defineProps<{ serie: Serie; identifiant: string; titreTag?: 'h2' | 'h3' }>(), { titreTag: 'h2' })
 
 const resume = computed(() =>
   props.serie.courbes
@@ -27,7 +27,7 @@ const lignes = computed(() =>
 
 <template>
   <figure class="graphique-bloc" :aria-labelledby="`${identifiant}-titre`">
-    <h2 :id="`${identifiant}-titre`">{{ serie.titre }}</h2>
+    <component :is="titreTag" :id="`${identifiant}-titre`">{{ serie.titre }}</component>
     <CourbesSvg :serie="serie" />
     <figcaption>{{ resume }}.</figcaption>
     <details class="donnees-tableau">

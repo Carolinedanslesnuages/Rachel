@@ -160,3 +160,27 @@ h2 {
 .tableau-donnees thead th {
   background: var(--couleur-fond-doux);
 }
+
+.filtre-territoire {
+  margin: 1.5rem 0 1rem;
+}
+.filtre-territoire label {
+  display: block;
+  font-weight: 700;
+}
+.filtre-territoire__aide {
+  margin: 0.25rem 0 0.5rem;
+  color: #3a3a3a;
+}
+.filtre-territoire select {
+  min-width: 16rem;
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+  border: 2px solid var(--couleur-bordure);
+  border-radius: 4px;
+}
+.section-domaine {
+  margin-bottom: 3rem;
+}
