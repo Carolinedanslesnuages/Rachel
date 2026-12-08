@@ -15,5 +15,6 @@
 | Lancer le front | `cd front && npm run dev` |
 
 ## Stories réalisées
+- #3 — Indicateurs issus des images satellites (Copernicus)
 - #2 — Structure de l'observatoire et choix du territoire : quatre domaines et filtre de territoire (Hexagone, Outre-mer, 18 régions) partagé via le store.
 - #9 — Analyse de conformité à ADA et retrait du DSFR (réalisé hors story, en mode libre) : `revues/free-9-analyser-ce-projet-comme-s.md`
