@@ -45,8 +45,17 @@ describe('Calcul du tableau de bord', () => {
     expect(economie?.series).toHaveLength(1);
     const autresDomaines = sections.filter((section) => section.domaine !== 'Économie');
     for (const section of autresDomaines) {
+      // les chiffres sont non disponibles
       expect(section.chiffres.every((chiffre) => chiffre.valeur === null && chiffre.evolution === null)).toBe(true);
-      expect(section.series).toEqual([]);
+      if (section.domaine === 'Écosystèmes') {
+        // les séries existent mais sans données (valeurs null)
+        expect(section.series).toHaveLength(1);
+        const serie = section.series[0];
+        expect(serie.courbes.every((c) => c.valeurs.every((v) => v === null))).toBe(true);
+      } else {
+        // aucune donnée disponible, aucune série attendue
+        expect(section.series).toEqual([]);
+      }
     }
   });
 

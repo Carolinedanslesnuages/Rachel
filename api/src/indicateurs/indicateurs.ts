@@ -39,6 +39,11 @@ export const DOMAINES: Domaine[] = [
 export const INDICATEURS: DefinitionIndicateur[] = [
   { id: 'demandes-recues', libelle: 'Demandes reçues', unite: 'demandes', domaine: 'Économie' },
   { id: 'demandes-traitees', libelle: 'Demandes traitées', unite: 'demandes', domaine: 'Économie' },
+  // Indicateurs Copernicus satellites
+  { id: 'ndvi', libelle: 'Indice de végétation (NDVI)', unite: '%', domaine: 'Écosystèmes' },
+  { id: 'evi', libelle: 'Indice de végétation amélioré (EVI)', unite: '%', domaine: 'Écosystèmes' },
+  { id: 'surface-brulee', libelle: 'Surface brûlée', unite: 'km²', domaine: 'Écosystèmes' },
+  { id: 'couverture-neigeuse', libelle: 'Couverture neigeuse', unite: '%', domaine: 'Écosystèmes' },
 ];
 
 export interface Mesure {
